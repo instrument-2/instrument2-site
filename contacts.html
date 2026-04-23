@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты — ООО «ИНСТРУМЕНТ2»</title>
+  <style>
+    :root {
+      --blue: #0f2b4c;
+      --blue-mid: #1a3f6f;
+      --blue-light: #2563eb;
+      --orange: #f59e0b;
+      --orange-dark: #d97706;
+      --bg: #f0f4f8;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e2e8f0;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15, 43, 76, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 24px;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.18);
+    }
+
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center;
+      justify-content: space-between; height: 64px;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: white;
+      font-weight: 800; font-size: 20px;
+    }
+
+    .nav-links { display: flex; gap: 8px; }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600; font-size: 15px;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255,255,255,0.12);
+      color: var(--orange);
+    }
+
+    .page-header {
+      background: linear-gradient(160deg, var(--blue), var(--blue-mid));
+      color: white;
+      padding: 50px 24px 40px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 38px; font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 50px 0; }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      transition: 0.3s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.1);
+    }
+
+    .contact-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .contact-card h3 {
+      font-size: 18px;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-card a {
+      color: var(--blue-light);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    .map-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      margin-top: 10px;
+    }
+
+    .map-section h2 {
+      padding: 24px 30px 0;
+      font-size: 24px;
+      color: var(--blue);
+    }
+
+    .map-section p {
+      padding: 8px 30px 18px;
+      color: var(--muted);
+    }
+
+    .map-section iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+
+    .cta-box {
+      background: linear-gradient(160deg, var(--blue), var(--blue-mid));
+      border-radius: 22px;
+      padding: 44px 36px;
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+    }
+
+    .cta-box h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 14px;
+      text-decoration: none; font-weight: 700;
+      font-size: 16px; transition: 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--orange); color: white;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-w {
+      background: transparent; color: white;
+      border-color: rgba(255,255,255,0.35);
+      margin-left: 10px;
+    }
+
+    .btn-outline-w:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 24px 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--blue-light);
+      text-decoration: none;
+    }
+
+    @media (max-width: 800px) {
+      .contacts-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 30px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links a { padding: 8px 10px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── НАВИГАЦИЯ ─── -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg width="36" height="36" viewBox="0 0 120 120" fill="none">
+        <rect x="4" y="4" width="112" height="112" rx="26" fill="#173A63"/>
+        <rect x="22" y="68" width="76" height="10" rx="3" fill="#F59E0B"/>
+        <rect x="22" y="84" width="76" height="10" rx="3" fill="#F59E0B"/>
+        <rect x="28" y="58" width="10" height="40" rx="3" fill="#F59E0B"/>
+        <rect x="55" y="58" width="10" height="40" rx="3" fill="#F59E0B"/>
+        <rect x="82" y="58" width="10" height="40" rx="3" fill="#F59E0B"/>
+        <rect x="50" y="22" width="12" height="38" rx="6" transform="rotate(35 50 22)" fill="white"/>
+        <rect x="42" y="15" width="35" height="14" rx="6" transform="rotate(35 42 15)" fill="white"/>
+        <rect x="31" y="23" width="18" height="10" rx="4" transform="rotate(35 31 23)" fill="white"/>
+      </svg>
+      ИНСТРУМЕНТ2
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="contacts.html" class="active">Контакты</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── ШАПКА ─── -->
+<section class="page-header">
+  <h1>Контакты</h1>
+  <p>Свяжитесь с нами любым удобным способом</p>
+</section>
+
+<!-- ─── КОНТАКТЫ ─── -->
+<section class="section">
+  <div class="container">
+    <div class="contacts-grid">
+
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>Телефон</h3>
+        <p>Звоните — мы на связи</p>
+        <a href="tel:+79231291459">+7 923 129-14-59</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h3>Email</h3>
+        <p>Пишите — ответим в рабочее время</p>
+        <a href="mailto:instrument-2@bk.ru">instrument-2@bk.ru</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">🏢</div>
+        <h3>Юридический адрес</h3>
+        <p>Офис компании</p>
+        <span>г. Новосибирск, Северный проезд, зд. 37А, офис 30</span>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📦</div>
+        <h3>Адрес склада</h3>
+        <p>Склад и отгрузка</p>
+        <span>г. Новосибирск, ул. Связистов, дом № 160</span>
+      </div>
+
+    </div>
+
+    <!-- ─── КАРТА ─── -->
+    <div class="map-section" style="margin-top:30px;">
+      <h2>Наш склад на карте</h2>
+      <p>г. Новосибирск, ул. Связистов, 160</p>
+      <iframe
+        src="https://www.google.com/maps?q=Новосибирск,+ул.+Связистов,+160&output=embed"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- ─── CTA ─── -->
+    <div class="cta-box">
+      <h2>Готовы обсудить сотрудничество?</h2>
+      <p>Напишите или позвоните — мы ответим и подберём лучшие условия</p>
+      <a class="btn btn-primary" href="mailto:instrument-2@bk.ru">✉ Написать на email</a>
+      <a class="btn btn-outline-w" href="tel:+79231291459">📞 Позвонить</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2023 ООО «ИНСТРУМЕНТ2». Все права защищены.</p>
+  <p style="margin-top:6px;">
+    <a href="mailto:instrument-2@bk.ru">instrument-2@bk.ru</a> &nbsp;|&nbsp;
+    <a href="tel:+79231291459">+7 923 129-14-59</a>
+  </p>
+</footer>
+
+</body>
+</html>
